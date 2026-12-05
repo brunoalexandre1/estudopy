@@ -28,6 +28,3 @@ for a in range (10000):
 
 
 print(f"tentativa media: {media}")
-#sla que isso mas ficou daora.
-#ele é uns 34% menos eficiente que uma busca binaria.
-#mas eu gostei de fazer isso
