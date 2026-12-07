@@ -112,6 +112,6 @@ while True: #menu
         case 5:
             updatePassword()
         case 6:
-            DeletaAPrrToda
+            DeletaAPrrToda()
         case _:
             print(f"{vermelho}opção invalida{reset}\n\n\n")
