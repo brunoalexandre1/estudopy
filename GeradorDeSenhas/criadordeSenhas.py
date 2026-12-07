@@ -83,8 +83,17 @@ def updatePassword():
         except:
             print(f"{vermelho}site não encontrado{reset}")    
 
+def addmanual():
+    nome = input("site: ")
+    senha = input("senha : ")
+    with open(caminho, "r", encoding='utf-8') as memoria:
+        dados = json.load(memoria)
+    with open(caminho, "w", encoding='utf-8') as memoria:
+        dados[nome] = {"nome": nome, "infos": senha}
+        json.dump(dados, memoria, ensure_ascii=False, indent=4)
+
 while True: #menu
-    print(f"\n\n\n----------{azul}GERADOR DE SENHAS{reset}----------\n\nbom dia, escolha uma das opções abaixo\n(1)Gerar Senha\n(2)ver memoria\n(3)deletar site na memoria\n(4)troca senha de site\n(5)resetar toda memoria\n")
+    print(f"\n\n\n----------{azul}GERADOR DE SENHAS{reset}----------\n\nbom dia, escolha uma das opções abaixo\n(1)Gerar Senha\n(2)ver memoria\n(3)adicionar site e senha manualmente\n(4)deletar site na memoria\n(5)troca senha de site\n(6)resetar toda memoria\n")
 
     try:
         modo = int(input())
@@ -97,10 +106,12 @@ while True: #menu
         case 2:
             ViewPassword()
         case 3:
-            DeleteSite()
+            addmanual()
         case 4:
-            updatePassword()
+            DeleteSite()
         case 5:
-            DeletaAPrrToda()
+            updatePassword()
+        case 6:
+            DeletaAPrrToda
         case _:
             print(f"{vermelho}opção invalida{reset}\n\n\n")
